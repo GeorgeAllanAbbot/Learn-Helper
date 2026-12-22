@@ -13,99 +13,111 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
+#: src/components/CardList.tsx:131
+msgid "全部"
+msgstr "All"
+
+#: src/components/CardList.tsx:134
+msgid "未完成"
+msgstr "Unfinished"
+
+#: src/components/CardList.tsx:137
+msgid "已完成"
+msgstr "Finished"
+
 #. placeholder {0}: unreadFileCount?.toString()
-#: src/components/CardList.tsx:78
+#: src/components/CardList.tsx:154
 msgid "下载所有未读文件（共 {0} 个）"
 msgstr "Download all unread files ({0} total)"
 
-#: src/components/CardList.tsx:91
+#: src/components/CardList.tsx:167
 msgid "这里什么也没有"
 msgstr "Nothing here"
 
-#: src/components/CardList.tsx:100
+#: src/components/CardList.tsx:176
 msgid "加载更多"
 msgstr "Load more"
 
-#: src/components/ContentCard.tsx:124
+#: src/components/ContentCard.tsx:123
 msgid "已提交"
 msgstr "Submitted"
 
-#: src/components/ContentCard.tsx:124
+#: src/components/ContentCard.tsx:123
 msgid "未提交"
 msgstr "Unsubmitted"
 
 #. placeholder {0}: content.grade
-#: src/components/ContentCard.tsx:130
+#: src/components/ContentCard.tsx:129
 msgid "{0}分"
 msgstr "{0}"
 
-#: src/components/ContentCard.tsx:131
+#: src/components/ContentCard.tsx:130
 #: src/components/ContentDetail.tsx:167
 msgid "无评分"
 msgstr "No grade"
 
 #. placeholder {0}: content.graderName ?? ''
-#: src/components/ContentCard.tsx:132
+#: src/components/ContentCard.tsx:131
 msgid "（{0}）"
 msgstr "({0})"
 
-#: src/components/ContentCard.tsx:133
+#: src/components/ContentCard.tsx:132
 msgid "未批阅"
 msgstr "Not graded"
 
-#: src/components/ContentCard.tsx:136
+#: src/components/ContentCard.tsx:135
 msgid "重要"
 msgstr "Important"
 
 #. placeholder {0}: content.publisher
-#: src/components/ContentCard.tsx:138
+#: src/components/ContentCard.tsx:137
 msgid "发布者:{0}"
 msgstr "Publisher:{0}"
 
 #. placeholder {0}: content.replyCount
-#: src/components/ContentCard.tsx:145
+#: src/components/ContentCard.tsx:144
 msgid "回复:{0}"
 msgstr "Replies:{0}"
 
 #. placeholder {0}: content.lastReplierName
-#: src/components/ContentCard.tsx:147
+#: src/components/ContentCard.tsx:146
 msgid "最后回复:{0}"
 msgstr "Latest replier:{0}"
 
-#: src/components/ContentCard.tsx:156
+#: src/components/ContentCard.tsx:155
 msgid "取消星标"
 msgstr "Unstar"
 
-#: src/components/ContentCard.tsx:156
+#: src/components/ContentCard.tsx:155
 msgid "加星标"
 msgstr "Star"
 
-#: src/components/ContentCard.tsx:175
+#: src/components/ContentCard.tsx:174
 msgid "标记为未读"
 msgstr "Mark as unread"
 
-#: src/components/ContentCard.tsx:175
+#: src/components/ContentCard.tsx:174
 msgid "标记为已读"
 msgstr "Mark as read"
 
-#: src/components/ContentCard.tsx:192
+#: src/components/ContentCard.tsx:191
 msgid "取消忽略此项"
 msgstr "Unignore"
 
-#: src/components/ContentCard.tsx:192
+#: src/components/ContentCard.tsx:191
 msgid "忽略此项"
 msgstr "Ignore"
 
-#: src/components/ContentCard.tsx:214
+#: src/components/ContentCard.tsx:213
 msgid "提交作业"
 msgstr "Submit homework"
 
-#: src/components/ContentCard.tsx:231
+#: src/components/ContentCard.tsx:230
 msgid "下载文件"
 msgstr "Download file"
 
 #. placeholder {0}: content.attachment.name
-#: src/components/ContentCard.tsx:247
+#: src/components/ContentCard.tsx:246
 msgid "附件：{0}"
 msgstr "Attachment: {0}"
 
@@ -342,23 +354,23 @@ msgstr "Yes"
 msgid "否"
 msgstr "No"
 
-#: src/components/dialogs/LoginDialog.tsx:28
+#: src/components/dialogs/LoginDialog.tsx:70
 msgid "登录网络学堂"
 msgstr "Log in to Web Learning"
 
-#: src/components/dialogs/LoginDialog.tsx:32
+#: src/components/dialogs/LoginDialog.tsx:74
 msgid "您需要登录网络学堂才能使用本插件的功能。<0/><1/>请注意：本插件默认不会保存您的凭据；您需要在登录页面手动选择启用自动登录功能。<2/>如果您选择启用自动登录功能，则本插件会将您的凭据保存在<3>本地</3>。<4/>我们对凭据进行了简单的加密，但并不能完全防止其被第三方读取。在长时间不使用或者出借计算机时，请务必退出登录，以免您的凭据被泄露。<5/><6/>如果您选择登录，则视为您已经阅读并同意<7>此页面</7>中的所有内容。否则，请立刻停止使用并从浏览器中卸载本插件。"
 msgstr "Please login to Web Learning to use this extension.<0/><1/>Note that this plugin does not save your credentials by default; you need to manually choose to enable automatic login on the login page.<2/>If you choose to enable automatic login, the plugin will save your credentials <3>locally</3>.<4/>We simply encrypt the credentials, but that doesn't completely prevent them from being read by third parties. When not using the computer for a long time or lending it out, please be sure to log out to prevent your credentials from being leaked.<5/><6/>If you choose to log in, you are deemed to have read and agree to all the contents of <7>this page</7>. Otherwise, please stop using it immediately and uninstall this extension from your browser."
 
-#: src/components/dialogs/LoginDialog.tsx:60
+#: src/components/dialogs/LoginDialog.tsx:102
 msgid "跳转到网络学堂登录页面"
 msgstr "Go to Web Learning login page"
 
-#: src/components/dialogs/LoginDialog.tsx:78
+#: src/components/dialogs/LoginDialog.tsx:110
 msgid "刷新登录状态"
 msgstr "Refresh login status"
 
-#: src/components/dialogs/LoginDialog.tsx:87
+#: src/components/dialogs/LoginDialog.tsx:119
 msgid "离线查看"
 msgstr "View offline"
 
@@ -567,61 +579,61 @@ msgid "更新记录"
 msgstr "Changelog"
 
 #. placeholder {0}: formatError(e)
-#: src/redux/actions.ts:95
+#: src/redux/actions.ts:104
 msgid "登录失败：{0}"
 msgstr "Failed to login: {0}"
 
-#: src/redux/actions.ts:97
+#: src/redux/actions.ts:106
 msgid "未找到已保存的凭据，请前往网络学堂登录页面手动登录"
 msgstr "No saved credentials found, please go to the Web Learning login page to log in manually."
 
-#: src/redux/actions.ts:107
+#: src/redux/actions.ts:118
 msgid "登录成功"
 msgstr "Login successfully"
 
-#: src/redux/actions.ts:118
+#: src/redux/actions.ts:129
 msgid "离上次成功刷新不足15分钟，若需要可手动刷新"
 msgstr "Refresh skipped because the last successful refresh was less than 15 minutes ago. Refresh manually if necessary."
 
 #. placeholder {0}: formatError(e)
-#: src/redux/actions.ts:183
+#: src/redux/actions.ts:192
 msgid "刷新失败：{0}"
 msgstr "Failed to refresh: {0}"
 
-#: src/redux/actions.ts:249
+#: src/redux/actions.ts:258
 msgid "更新成功"
 msgstr "Update successfully"
 
-#: src/redux/actions.ts:251
+#: src/redux/actions.ts:260
 msgid "部分内容更新失败"
 msgstr "Update failed for partial content"
 
 #. placeholder {0}: formatError(e)
-#: src/redux/actions.ts:274
+#: src/redux/actions.ts:283
 msgid "设置网络学堂语言失败：{0}"
 msgstr "Failed to set language of Web Learning: {0}"
 
-#: src/redux/actions.ts:360
+#: src/redux/actions.ts:369
 msgid "登录已过期，请刷新后重试"
 msgstr "Login has expired, please refresh and try again."
 
-#: src/redux/actions.ts:398
+#: src/redux/actions.ts:407
 msgid "升级成功，所有本地数据已经被清除"
 msgstr "Upgrade successfully and all local data is cleared"
 
-#: src/redux/actions.ts:411
+#: src/redux/actions.ts:420
 msgid "升级成功，所有本地数据（除配置）已经被清除"
 msgstr "Upgrade successfully and all local data (except configuration) is cleared"
 
-#: src/redux/actions.ts:442
+#: src/redux/actions.ts:451
 msgid "升级成功，数据没有受到影响"
 msgstr "Upgrade successfully and local data is kept"
 
-#: src/redux/actions.ts:446
+#: src/redux/actions.ts:455
 msgid "迁移失败，已清除全部数据"
 msgstr "Migration failed, all data has been cleared"
 
-#: src/redux/actions.ts:471
+#: src/redux/actions.ts:480
 msgid "加载数据失败，已清除数据"
 msgstr "Failed to load data, data has been cleared"
 

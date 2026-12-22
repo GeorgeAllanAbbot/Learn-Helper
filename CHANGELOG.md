@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.7.4
+
+- ADD Unfinished / Finished status filter bar for homework lists
+- FIX Cold-start auto-login failure by passing `fingerGenPrint` & `fingerGenPrint3`, handling `checkSingle` background auto-roaming, and extending startup login timeout ([#183](https://github.com/Harry-Chen/Learn-Helper/issues/183), [#175](https://github.com/Harry-Chen/Learn-Helper/issues/175))
+- FIX Save auto-login credentials on `Enter` key / form submit and auto-refresh login status after manual Web Learning login
+
 ## 4.7.3
 
 - FIX Auto-login failure after Web Learning updated the SSO roaming endpoint ([#182](https://github.com/Harry-Chen/Learn-Helper/issues/182))

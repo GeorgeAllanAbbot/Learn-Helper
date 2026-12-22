@@ -8,19 +8,61 @@ import {
   DialogContentText,
   DialogTitle,
 } from '@mui/material';
+import { useCallback, useEffect } from 'react';
 
 import IconArrowUpRightFromSquare from '~icons/fa6-solid/arrow-up-right-from-square';
 
 import { LEARN_TSINGHUA_LOGIN_URL } from '../../constants';
 import { loggedIn, login, refresh, toggleLoginDialog } from '../../redux/actions';
 import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import { isFingerTab } from '../../utils/finger';
 import { requestPermission } from '../../utils/permission';
+
+const LEARN_PORTAL_PREFIX = 'https://learn.tsinghua.edu.cn/f/wlxt/';
 
 const LoginDialog = () => {
   const dispatch = useAppDispatch();
 
   const open = useAppSelector((state) => state.ui.showLoginDialog);
   const inLoginProgress = useAppSelector((state) => state.ui.inLoginProgress);
+
+  const handleRefreshLogin = useCallback(
+    async (requestPerm: boolean) => {
+      try {
+        if (requestPerm) {
+          await requestPermission();
+        }
+        await dispatch(login());
+        await dispatch(refresh());
+      } catch (e) {
+        // here we catch only login problems
+        // for refresh() has a try-catch block in itself
+        console.error(e);
+      }
+    },
+    [dispatch],
+  );
+
+  useEffect(() => {
+    if (!open || inLoginProgress) return;
+
+    const listener = (
+      tabId: number,
+      changeInfo: Browser.tabs.OnUpdatedInfo,
+      tab: Browser.tabs.Tab,
+    ) => {
+      if (isFingerTab(tabId)) return;
+      const url = tab.url ?? changeInfo.url;
+      if (changeInfo.status === 'complete' && url?.startsWith(LEARN_PORTAL_PREFIX)) {
+        void handleRefreshLogin(false);
+      }
+    };
+
+    browser.tabs.onUpdated.addListener(listener);
+    return () => {
+      browser.tabs.onUpdated.removeListener(listener);
+    };
+  }, [open, inLoginProgress, handleRefreshLogin]);
 
   return (
     <Dialog open={open} keepMounted>
@@ -62,17 +104,7 @@ const LoginDialog = () => {
         <Button
           color="primary"
           disabled={inLoginProgress}
-          onClick={async () => {
-            try {
-              await requestPermission();
-              await dispatch(login());
-              await dispatch(refresh());
-            } catch (e) {
-              // here we catch only login problems
-              // for refresh() has a try-catch block in itself
-              console.error(e);
-            }
-          }}
+          onClick={() => handleRefreshLogin(true)}
           type="submit"
         >
           <Trans>刷新登录状态</Trans>

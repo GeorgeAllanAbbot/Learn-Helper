@@ -10,9 +10,12 @@ import { useHashLocation } from 'wouter/use-hash-location';
 import { store } from './redux/store';
 import { theme } from './theme';
 import { printWelcomeMessage } from './utils/console';
+import { initFingerListener } from './utils/finger';
 import './i18n';
 import './css/scrollbar.css';
 import App from './pages/_app';
+
+initFingerListener();
 
 const root = createRoot(document.querySelector('#main')!);
 root.render(

@@ -1,5 +1,11 @@
 # 更新记录
 
+## 4.7.4
+
+- [ADD] 作业列表新增“全部 / 未完成 / 已完成”状态筛选栏
+- [FIX] 修复开机冷启动无法直接自动登录的问题：补齐 `fingerGenPrint` / `fingerGenPrint3` 持久化设备指纹透传、兼容统一登录后台自动漫游并优化冷启动超时 ([#183](https://github.com/Harry-Chen/Learn-Helper/issues/183), [#175](https://github.com/Harry-Chen/Learn-Helper/issues/175))
+- [FIX] 支持按回车提交登录时保存自动登录凭据，并在新标签页手动登录成功后自动刷新登录状态
+
 ## 4.7.3
 
 - [FIX] 修复网络学堂票据漫游接口更新导致自动登录失败的问题 ([#182](https://github.com/Harry-Chen/Learn-Helper/issues/182))

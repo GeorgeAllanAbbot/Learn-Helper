@@ -11,6 +11,7 @@ interface CardFilter {
   type?: SupportedContentType | 'ignored';
   courseId?: string;
 }
+export type HomeworkFilter = 'all' | 'unfinished' | 'finished';
 
 export interface UiState {
   loadingProgress?: number;
@@ -25,6 +26,7 @@ export interface UiState {
   cardVisibilityThreshold: number;
   cardList: CardEntry[];
   cardFilter: CardFilter;
+  homeworkFilter: HomeworkFilter;
   titleFilter?: string;
 }
 
@@ -41,6 +43,7 @@ const initialState: UiState = {
   cardVisibilityThreshold: CARD_BATCH_LOAD_SIZE,
   cardList: [],
   cardFilter: {},
+  homeworkFilter: 'all',
   titleFilter: undefined,
 };
 
@@ -90,6 +93,13 @@ export const uiSlice = createSlice({
     },
     setCardFilter: (state, action: PayloadAction<CardFilter>) => {
       state.cardFilter = action.payload;
+      if (!action.payload.type && !action.payload.courseId) {
+        state.homeworkFilter = 'all';
+      }
+    },
+    setHomeworkFilter: (state, action: PayloadAction<HomeworkFilter>) => {
+      state.homeworkFilter = action.payload;
+      state.cardVisibilityThreshold = CARD_BATCH_LOAD_SIZE;
     },
     setTitleFilter: (state, action: PayloadAction<string | undefined>) => {
       state.titleFilter = action.payload;

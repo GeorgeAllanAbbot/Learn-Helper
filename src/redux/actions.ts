@@ -8,7 +8,7 @@ import {
   ContentType,
   CourseType,
   type Language,
-  Learn2018Helper,
+  type Learn2018Helper,
   SemesterType,
 } from 'thu-learn-lib';
 
@@ -17,10 +17,10 @@ import { STORAGE_KEY_REDUX, STORAGE_KEY_REDUX_LEGACY, STORAGE_KEY_VERSION } from
 import type { ContentInfo, FileInfo } from '../types/data';
 import { getStoredCredential, storeCredential } from '../utils/auth';
 import { initiateFileDownload } from '../utils/download';
-import { getFinger } from '../utils/finger';
+import { TabAutoRoamedError } from '../utils/finger';
 import { formatError } from '../utils/format';
 import { dataSlice } from './reducers/data';
-import { helperSlice } from './reducers/helper';
+import { createHelper, helperSlice } from './reducers/helper';
 import { uiSlice } from './reducers/ui';
 import { selectContentIgnore, selectDataLists } from './selectors';
 import type { RootState } from './store';
@@ -64,32 +64,41 @@ export const {
   loadMoreCard,
   setCardList,
   setCardFilter,
+  setHomeworkFilter,
   setTitleFilter,
 } = uiSlice.actions;
 
 export type AppThunk<ReturnType = void> = ThunkAction<ReturnType, RootState, unknown, Action>;
 
-export const login = (): AppThunk<Promise<void>> => async (dispatch) => {
-  let username: string | undefined;
-  let password: string | undefined;
-  const credential = await getStoredCredential();
-  if (credential) {
-    ({ username, password } = credential);
+const LOGIN_TIMEOUT_MS = 20_000;
+
+async function runHelperLogin(helper: Learn2018Helper): Promise<void> {
+  try {
+    await helper.login();
+  } catch (e) {
+    if (e instanceof TabAutoRoamedError) {
+      await helper.login();
+      return;
+    }
+    throw e;
   }
+}
+
+export const login = (): AppThunk<Promise<void>> => async (dispatch) => {
+  const credential = await getStoredCredential();
 
   dispatch(toggleLoginDialogProgress(true));
-  const helper = new Learn2018Helper();
+  const helper = createHelper();
 
-  // wait at most 5 seconds for timeout
-  const timeout = new Promise((_, reject) => {
-    setTimeout(() => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
       reject(new Error('TIMEOUT'));
-    }, 5000);
+    }, LOGIN_TIMEOUT_MS);
   });
 
   try {
-    const finger = await getFinger();
-    await Promise.race([helper.login(username, password, finger), timeout]);
+    await Promise.race([runHelperLogin(helper), timeout]);
   } catch (e) {
     if (credential) {
       enqueueSnackbar(t`登录失败：${formatError(e)}`, { variant: 'error' });
@@ -100,6 +109,8 @@ export const login = (): AppThunk<Promise<void>> => async (dispatch) => {
     }
     dispatch(loginEnd(false));
     throw e;
+  } finally {
+    clearTimeout(timer);
   }
 
   // login succeeded
@@ -143,10 +154,8 @@ export const refresh = (): AppThunk<Promise<void>> => async (dispatch, getState)
   };
 
   try {
-    // login on every refresh (if stored)
-    const credential = await getStoredCredential();
-    const finger = await getFinger();
-    credential && (await helper.login(credential.username, credential.password, finger));
+    // login on every refresh (reuses valid session or logs in via provider)
+    await runHelperLogin(helper);
     dispatch(loggedIn());
 
     const semesters = await helper.getSemesterIdList();
