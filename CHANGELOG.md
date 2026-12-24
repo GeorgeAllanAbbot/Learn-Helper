@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.7.5
+
+- FIX Reliably persist auto-login credentials before form navigation via live sync and background service worker relay, preserve saved credentials on initial startup migration, and support `/f/login` on `id.tsinghua.edu.cn`
+
 ## 4.7.4
 
 - ADD Unfinished / Finished status filter bar for homework lists

@@ -1,6 +1,7 @@
 import { defineExtensionMessaging } from '@webext-core/messaging';
 
 import { LEARN_TSINGHUA_LOGIN_URL } from '../constants';
+import { storeCredential } from './auth';
 import { hasPermission } from './permission';
 
 const STORAGE_KEY_FINGER = 'finger';
@@ -20,7 +21,7 @@ export class TabAutoRoamedError extends Error {
   }
 }
 
-function isValidFingerData(value: unknown): value is FingerData {
+export function isValidFingerData(value: unknown): value is FingerData {
   return (
     typeof value === 'object' &&
     value !== null &&
@@ -42,7 +43,7 @@ async function getStoredFinger(): Promise<FingerData | undefined> {
   return undefined;
 }
 
-async function storeFinger(finger: FingerData): Promise<FingerData> {
+export async function storeFinger(finger: FingerData): Promise<FingerData> {
   if (!finger.fingerPrint) return finger;
   const existing = await getStoredFinger();
   const merged: FingerData = {
@@ -54,13 +55,19 @@ async function storeFinger(finger: FingerData): Promise<FingerData> {
   return merged;
 }
 
+export interface CredentialPayload {
+  username: string;
+  password: string;
+}
+
 interface ProtocolMap {
   sendFinger(finger: FingerData): void;
+  saveCredential(credential: CredentialPayload): void;
 }
 
 const { onMessage, sendMessage } = defineExtensionMessaging<ProtocolMap>();
 
-export { sendMessage };
+export { onMessage, sendMessage };
 
 const activeFingerTabIds = new Set<number>();
 const fingerWaiters = new Set<(finger: FingerData) => void>();
@@ -80,6 +87,12 @@ export function initFingerListener(): void {
     const stored = await storeFinger(data);
     for (const resolve of [...fingerWaiters]) {
       resolve(stored);
+    }
+  });
+  onMessage('saveCredential', async (msg) => {
+    const { username, password } = msg.data ?? {};
+    if (typeof username === 'string' && typeof password === 'string' && username && password) {
+      await storeCredential(username, password);
     }
   });
 }

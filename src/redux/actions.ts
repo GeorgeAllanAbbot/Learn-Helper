@@ -397,14 +397,20 @@ export const loadApp = (): AppThunk<Promise<LoadResult>> => async (dispatch) => 
   const result: LoadResult = {};
 
   if (oldVersion === undefined) {
-    // migrate from version < 4.0.0 or newly installed, clearing all data
-    console.info('Migrating from legacy version, all data cleaned');
+    // migrate from version < 4.0.0 or newly installed, clearing legacy data while preserving saved credentials
+    console.info('Migrating from legacy version, cleaning legacy data');
+    const savedCredential = await getStoredCredential();
     await browser.storage.local.clear();
     await browser.storage.local.set({
       [STORAGE_KEY_VERSION]: currentVersion,
     });
+    if (savedCredential) {
+      await storeCredential(savedCredential.username, savedCredential.password);
+    }
     result.navigate = 'readme';
-    enqueueSnackbar(t`升级成功，所有本地数据已经被清除`, { variant: 'warning' });
+    if (!savedCredential) {
+      enqueueSnackbar(t`升级成功，所有本地数据已经被清除`, { variant: 'warning' });
+    }
   } else if (oldVersion !== currentVersion) {
     // for future migration
     result.navigate = 'changelog';
